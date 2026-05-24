@@ -44,18 +44,18 @@ export default function Home() {
       {/* ── INFO CARDS (2 medium cards) ── */}
       <section className="py-12">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-6">
-          <div className="bg-[#fef9c3] rounded-[2rem] p-8 flex flex-col sm:flex-row gap-6 items-center">
-            <div className="w-32 h-32 rounded-2xl overflow-hidden shrink-0 bg-white flex items-center justify-center">
-               <img src="https://spoonacular.com/cdn/ingredients_500x500/tomato.png" alt="Tomates" className="w-full h-full object-contain p-2" />
+          <div className="bg-[#fef9c3] rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:gap-6 items-center text-center sm:text-left">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shrink-0 bg-[#fef9c3] flex items-center justify-center">
+               <img src="https://spoonacular.com/cdn/ingredients_500x500/tomato.png" alt="Tomates" className="w-full h-full object-contain mix-blend-multiply drop-shadow-sm" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-primary mb-2">100% Frescos</h3>
-              <p className="text-sm text-primary/80 leading-relaxed font-medium">Colhidos diretamente dos nossos parceiros no Huambo e Benguela.</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-primary mb-2">100% Frescos</h3>
+              <p className="text-xs sm:text-sm text-primary/80 leading-relaxed font-medium">Colhidos diretamente dos nossos parceiros no Huambo e Benguela.</p>
             </div>
           </div>
-          <div className="bg-[#dcfce3] rounded-[2rem] p-8 flex flex-col sm:flex-row gap-6 items-center">
-            <div className="w-32 h-32 rounded-2xl overflow-hidden shrink-0 bg-white flex items-center justify-center">
-               <img src="https://spoonacular.com/cdn/ingredients_500x500/brown-onion.png" alt="Azeites e Temperos" className="w-full h-full object-contain p-2" />
+          <div className="bg-[#dcfce3] rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:gap-6 items-center text-center sm:text-left">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shrink-0 bg-[#dcfce3] flex items-center justify-center">
+               <img src="https://spoonacular.com/cdn/ingredients_500x500/brown-onion.png" alt="Azeites e Temperos" className="w-full h-full object-contain mix-blend-multiply drop-shadow-sm" />
             </div>
             <div>
               <h3 className="text-2xl font-bold text-[#38a169] mb-2">Qualidade</h3>
@@ -98,25 +98,25 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
             {filteredProducts.map(product => (
-              <Link to={`/produto/${product.id}`} key={product.id} className="bg-white rounded-2xl p-3 flex flex-col h-full border border-gray-100 hover:border-[#8dc63f] transition-all shadow-sm group">
-                <div className="relative mb-2 overflow-hidden rounded-xl">
-                  <img src={product.image} alt={product.name} className="w-full h-24 object-cover group-hover:scale-105 transition-transform duration-300" />
+              <Link to={`/produto/${product.id}`} key={product.id} className="bg-white rounded-[1rem] p-2 sm:p-3 flex flex-col h-full border border-gray-100 hover:border-[#8dc63f] transition-all shadow-sm group">
+                <div className="relative mb-2 overflow-hidden rounded-lg bg-gray-50/50 flex items-center justify-center">
+                  <img src={product.image} alt={product.name} className="w-full h-20 sm:h-24 object-contain group-hover:scale-105 transition-transform duration-300 mix-blend-multiply drop-shadow-sm" />
                   {product.season !== 'Ambas' && (
-                    <span className="absolute top-2 left-2 bg-white/90 text-[#38a169] px-2 py-0.5 rounded text-[10px] font-bold shadow-sm backdrop-blur-sm">
+                    <span className="absolute top-1 left-1 sm:top-2 sm:left-2 bg-white/90 text-[#38a169] px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold shadow-sm backdrop-blur-sm">
                       {product.season}
                     </span>
                   )}
                 </div>
-                <h3 className="font-bold text-sm text-gray-900 mb-1 leading-tight">{product.name}</h3>
-                <p className="text-[10px] text-gray-500 mb-3 flex-grow font-medium flex items-center gap-1">
-                  <Leaf size={12} className="text-[#8dc63f]"/> {product.origin}
+                <h3 className="font-bold text-xs sm:text-sm text-gray-900 mb-1 leading-tight line-clamp-1">{product.name}</h3>
+                <p className="text-[9px] sm:text-[10px] text-gray-500 mb-2 sm:mb-3 flex-grow font-medium flex items-center gap-1 line-clamp-1">
+                  <Leaf size={10} className="text-[#8dc63f] shrink-0"/> <span className="truncate">{product.origin}</span>
                 </p>
                 <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-50">
-                  <span className="font-bold text-sm text-[#38a169]">{product.price.toLocaleString('pt-AO')} <span className="text-[9px] text-gray-400 font-normal">Kz</span></span>
-                  <button onClick={(e) => handleAddToCart(e, product)} className="w-8 h-8 bg-[#8dc63f]/10 text-[#38a169] rounded-full flex items-center justify-center hover:bg-[#38a169] hover:text-white transition-colors">
-                     <ShoppingCart size={14} />
+                  <span className="font-bold text-xs sm:text-sm text-[#38a169] whitespace-nowrap">{product.price.toLocaleString('pt-AO')} <span className="text-[8px] sm:text-[9px] text-gray-400 font-normal">Kz</span></span>
+                  <button onClick={(e) => handleAddToCart(e, product)} className="w-6 h-6 sm:w-8 sm:h-8 bg-[#8dc63f]/10 text-[#38a169] rounded-full flex items-center justify-center hover:bg-[#38a169] hover:text-white transition-colors shrink-0">
+                     <ShoppingCart size={12} className="sm:w-[14px] sm:h-[14px]" />
                   </button>
                 </div>
               </Link>
