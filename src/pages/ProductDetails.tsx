@@ -34,8 +34,8 @@ export default function ProductDetails() {
 
         <div className="bg-white rounded-[2rem] p-6 md:p-12 shadow-sm border border-gray-100 grid md:grid-cols-2 gap-12">
           {/* Image */}
-          <div className="relative">
-            <img src={product.image} alt={product.name} className="w-full h-[400px] md:h-[500px] object-cover rounded-[1.5rem]" />
+          <div className="relative bg-gray-50/50 rounded-[1.5rem] flex items-center justify-center p-8 border border-gray-100">
+            <img src={product.image} alt={product.name} className="w-full max-w-[250px] md:max-w-[300px] h-[250px] md:h-[350px] object-contain mix-blend-multiply drop-shadow-md" />
             {product.badge && (
               <span className="absolute top-4 left-4 bg-[#8dc63f] text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">
                 {product.badge}
